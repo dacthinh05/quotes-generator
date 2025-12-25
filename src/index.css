@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo+Black&family=Inter:wght@400;500;600;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* BRUTAL QUOTES - Brutalism Design System */
+
+@layer base {
+  :root {
+    /* Core Colors - Brutalist Aesthetic */
+    --background: 0 0% 95%;
+    --foreground: 0 0% 0%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 60 100% 50%;
+    --secondary-foreground: 0 0% 0%;
+    
+    --muted: 0 0% 90%;
+    --muted-foreground: 0 0% 40%;
+    
+    --accent: 0 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 0 0% 0%;
+    --input: 0 0% 0%;
+    --ring: 0 0% 0%;
+    
+    --radius: 0px;
+    
+    /* Brutalism - No rounded corners */
+    --brutal-border: 4px solid hsl(0 0% 0%);
+    --brutal-shadow: 6px 6px 0px hsl(0 0% 0%);
+    --brutal-shadow-lg: 10px 10px 0px hsl(0 0% 0%);
+    
+    /* 8 Color Schemes */
+    /* 1. Cyber Brutalism - Neon + Black */
+    --scheme-cyber-bg: 0 0% 0%;
+    --scheme-cyber-accent: 141 100% 50%;
+    --scheme-cyber-text: 0 0% 100%;
+    
+    /* 2. Bold Primary - Red/Blue/Yellow */
+    --scheme-bold-bg: 0 100% 50%;
+    --scheme-bold-accent: 60 100% 50%;
+    --scheme-bold-text: 0 0% 0%;
+    
+    /* 3. Pastel Brutalism */
+    --scheme-pastel-bg: 0 100% 94%;
+    --scheme-pastel-accent: 340 100% 70%;
+    --scheme-pastel-text: 0 0% 0%;
+    
+    /* 4. Monochrome */
+    --scheme-mono-bg: 0 0% 100%;
+    --scheme-mono-accent: 0 100% 50%;
+    --scheme-mono-text: 0 0% 0%;
+    
+    /* 5. Earth Tones */
+    --scheme-earth-bg: 30 50% 90%;
+    --scheme-earth-accent: 20 60% 45%;
+    --scheme-earth-text: 30 30% 15%;
+    
+    /* 6. Miami Vice */
+    --scheme-miami-bg: 320 100% 70%;
+    --scheme-miami-accent: 180 100% 50%;
+    --scheme-miami-text: 0 0% 100%;
+    
+    /* 7. Industrial */
+    --scheme-industrial-bg: 210 10% 50%;
+    --scheme-industrial-accent: 20 80% 50%;
+    --scheme-industrial-text: 0 0% 100%;
+    
+    /* 8. Sunset */
+    --scheme-sunset-bg: 30 100% 60%;
+    --scheme-sunset-accent: 350 100% 55%;
+    --scheme-sunset-text: 0 0% 0%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 100%;
+    
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 100%;
+    
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 100%;
+    
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 0%;
+    
+    --secondary: 60 100% 50%;
+    --secondary-foreground: 0 0% 0%;
+    
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 60%;
+    
+    --accent: 141 100% 50%;
+    --accent-foreground: 0 0% 0%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 0 0% 100%;
+    --input: 0 0% 100%;
+    --ring: 0 0% 100%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  
+  /* Brutalist Typography */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Brutalist Button Styles */
+  .brutal-btn {
+    @apply border-4 border-foreground bg-primary text-primary-foreground px-6 py-3 font-heading font-bold uppercase tracking-wider transition-all;
+    box-shadow: 6px 6px 0px hsl(var(--foreground));
+  }
+  
+  .brutal-btn:hover {
+    box-shadow: 3px 3px 0px hsl(var(--foreground));
+    transform: translate(3px, 3px);
+  }
+  
+  .brutal-btn:active {
+    box-shadow: 0px 0px 0px hsl(var(--foreground));
+    transform: translate(6px, 6px);
+  }
+  
+  /* Brutalist Card */
+  .brutal-card {
+    @apply border-4 border-foreground bg-card p-6;
+    box-shadow: 8px 8px 0px hsl(var(--foreground));
+  }
+  
+  /* Brutalist Input */
+  .brutal-input {
+    @apply border-4 border-foreground bg-background px-4 py-3 font-body text-foreground focus:outline-none;
+    box-shadow: 4px 4px 0px hsl(var(--foreground));
+  }
+  
+  .brutal-input:focus {
+    box-shadow: 2px 2px 0px hsl(var(--foreground));
+    transform: translate(2px, 2px);
+  }
+  
+  /* Noise texture overlay */
+  .noise-bg {
+    position: relative;
+  }
+  
+  .noise-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.08;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+  
+  /* Halftone pattern for Retro Pop */
+  .halftone-bg {
+    background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
+    background-size: 8px 8px;
+  }
+  
+  /* Grid pattern for Geometry Bold */
+  .grid-pattern {
+    background-image: 
+      linear-gradient(hsl(var(--foreground) / 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--foreground) / 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  
+  /* Paper texture for Paper Craft */
+  .paper-texture {
+    background-color: hsl(40 30% 95%);
+    background-image: 
+      linear-gradient(90deg, transparent 0%, hsl(0 0% 0% / 0.02) 50%, transparent 100%),
+      linear-gradient(hsl(0 0% 0% / 0.02) 1px, transparent 1px);
+    background-size: 100% 100%, 4px 4px;
+  }
+}
+
+@layer utilities {
+  /* Animation utilities */
+  .animate-brutal-shake {
+    animation: brutal-shake 0.5s ease-in-out;
+  }
+  
+  @keyframes brutal-shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px) rotate(-1deg); }
+    75% { transform: translateX(5px) rotate(1deg); }
+  }
+  
+  .animate-brutal-pop {
+    animation: brutal-pop 0.3s ease-out;
+  }
+  
+  @keyframes brutal-pop {
+    0% { transform: scale(0.95); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+  }
+}

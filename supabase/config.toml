@@ -1,0 +1,7 @@
+project_id = "maupgreiwhegtlmiyysw"
+
+[functions.generate-quote]
+verify_jwt = false
+
+[functions.auto-design]
+verify_jwt = false
